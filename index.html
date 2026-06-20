@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiCodeX - Hinglish & Natural Language to Code Compiler</title>
+  <meta name="description" content="Translate free-form English and Hinglish programming instructions into C, Python, JavaScript, Java, C++, and Rust code instantly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <h1 class="logo-text">AiCodeX</h1>
+      </div>
+      <p class="tagline">Natural Language & Hinglish <span class="arrow">→</span> Clean Executable Code</p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+    <div class="grid-layout">
+      
+      <!-- Left Column: Input and Examples -->
+      <section class="panel-left">
+        <div class="card editor-card">
+          <div class="card-header">
+            <span class="header-dot red"></span>
+            <span class="header-dot yellow"></span>
+            <span class="header-dot green"></span>
+            <h2 class="card-title">📝 Instructions</h2>
+          </div>
+          
+          <div class="card-body">
+            <p class="helper-text">Type naturally in English or Hinglish (one instruction per line):</p>
+            
+            <div class="editor-wrapper">
+              <textarea id="nlp-input" placeholder='e.g.&#10;create a variable x with value 10&#10;create a variable y with value 20&#10;add x and y and store the result in z&#10;show z on screen'></textarea>
+            </div>
+            
+            <div class="controls-row">
+              <div class="select-group">
+                <label for="lang-select">Target Language:</label>
+                <select id="lang-select">
+                  <option value="C">C</option>
+                  <option value="Python">Python</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="Java">Java</option>
+                  <option value="C++">C++</option>
+                  <option value="Rust">Rust</option>
+                </select>
+              </div>
+              
+              <div class="button-group">
+                <button id="btn-clear" class="btn btn-secondary">🗑 Clear</button>
+                <button id="btn-generate" class="btn btn-primary">▶ Generate & Run</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Examples section -->
+        <div class="card examples-card">
+          <div class="card-header">
+            <h2 class="card-title">💡 Example Templates</h2>
+          </div>
+          <div class="card-body">
+            <div class="example-section">
+              <span class="example-lang-tag en">🇬🇧 English</span>
+              <div class="chip-container">
+                <button class="example-chip" id="chip-en-add">Add Numbers</button>
+                <button class="example-chip" id="chip-en-ifelse">If / Else Condition</button>
+                <button class="example-chip" id="chip-en-loop">Loop 1 to 5</button>
+                <button class="example-chip" id="chip-en-hello">Hello World</button>
+              </div>
+            </div>
+            
+            <div class="example-section">
+              <span class="example-lang-tag hi">🇮🇳 Hinglish</span>
+              <div class="chip-container">
+                <button class="example-chip" id="chip-hi-add">Do Number Jodo</button>
+                <button class="example-chip" id="chip-hi-ifelse">Agar/Warna Check</button>
+                <button class="example-chip" id="chip-hi-loop">1 se 10 Loop</button>
+                <button class="example-chip" id="chip-hi-sub">Minus Karo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick syntax reference -->
+        <div class="card syntax-card">
+          <div class="card-header">
+            <h2 class="card-title">📖 Quick Syntax Reference</h2>
+          </div>
+          <div class="card-body overflow-x">
+            <table class="syntax-table">
+              <thead>
+                <tr>
+                  <th>Intent</th>
+                  <th>English Patterns / Hinglish Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Create Var</strong></td>
+                  <td><code>create variable x = 5</code> / <code>let x be 0</code> / <code>ek var x banao</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Assign</strong></td>
+                  <td><code>set x to 10</code> / <code>x ki value 5 hai</code> / <code>x mein 10 rakh do</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Add</strong></td>
+                  <td><code>add x and y and store in z</code> / <code>x aur y ko jodo aur z mein rakh do</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Subtract</strong></td>
+                  <td><code>subtract y from x and save in z</code> / <code>x se y hatao aur z mein rakh do</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Print</strong></td>
+                  <td><code>show z</code> / <code>z dikhao</code> / <code>say "Hello"</code> / <code>z screen pe likho</code></td>
+                </tr>
+                <tr>
+                  <td><strong>If/Else</strong></td>
+                  <td><code>if x > 5 ... otherwise ... end</code> / <code>agar x 5 se bada ho ... warna ... khatam</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Loops</strong></td>
+                  <td><code>for each i from 1 to 5</code> / <code>i ko 1 se 10 tak chalao</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Right Column: Outputs -->
+      <section class="panel-right">
+        <!-- Generated Code -->
+        <div class="card output-card">
+          <div class="card-header justify-between">
+            <h2 class="card-title">💻 Generated Code</h2>
+            <button id="btn-copy" class="btn btn-copy">📋 Copy Code</button>
+          </div>
+          <div class="card-body no-padding">
+            <pre class="code-container"><code id="code-output">// Code will generate here...</code></pre>
+          </div>
+        </div>
+        
+        <!-- Run output -->
+        <div class="card console-card">
+          <div class="card-header">
+            <h2 class="card-title">🖥 Execution Output</h2>
+          </div>
+          <div class="card-body no-padding">
+            <pre class="console-container"><code id="run-output">Output will stream here after compilation...</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Status Bar -->
+  <footer class="app-footer">
+    <div id="status-text">Ready — select an example chip or write instructions to start.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
